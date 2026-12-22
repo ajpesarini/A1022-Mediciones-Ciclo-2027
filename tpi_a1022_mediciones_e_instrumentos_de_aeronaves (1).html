@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TPI | A1022 – Mediciones e Instrumentos de Aeronaves (2027) | FI-UNLP</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        aero: {
+                            navy: '#14532d',
+                            'navy-dark': '#0d3b20',
+                            slate: '#2f4538',
+                            sky: '#15803d',
+                            'sky-light': '#dcfce7',
+                            amber: '#D97706',
+                            'amber-light': '#FEF3C7',
+                            bg: '#edf5ef',
+                            border: '#cce0d2'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos sutiles para animaciones y transiciones */
+        .tab-panel {
+            transition: opacity 0.25s ease-in-out;
+        }
+        .checklist-item input:checked + div .step-title {
+            text-decoration: line-through;
+            color: #64748B;
+        }
+        .checklist-item input:checked + div .step-badge {
+            background-color: #15803d;
+            color: #FFFFFF;
+            border-color: #15803d;
+        }
+        /* Patrón sutil de grilla técnica para el Hero */
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+    </style>
+</head>
+<body class="bg-aero-bg text-aero-slate font-sans antialiased selection:bg-aero-sky selection:text-white">
+
+    <!-- ==================== NAVEGACIÓN FIJA (STICKY NAVBAR) ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Identidad -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-aero-navy text-white flex items-center justify-center font-bold text-sm tracking-tight shadow-sm group-hover:bg-aero-sky transition-colors">
+                        A1022
+                    </div>
+                    <div class="hidden sm:block leading-tight">
+                        <span class="block text-sm font-bold text-aero-navy">TPI · Mediciones e Instrumentos</span>
+                        <span class="block text-xs text-slate-500">FI-UNLP · Ciclo 2027</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Escritorio -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium text-slate-600">
+                    <a href="#alcance" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-aero-navy transition-colors">Alcance</a>
+                    <a href="#lineas" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-aero-navy transition-colors">Líneas</a>
+                    <a href="#contenidos" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-aero-navy transition-colors">Contenidos</a>
+                    <a href="#evaluacion" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-aero-navy transition-colors">Evaluación</a>
+                    <a href="#tfc" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-aero-navy transition-colors">Proyección TFC</a>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <button id="mobile-menu-btn" aria-label="Abrir menú de navegación" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-aero-navy focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#alcance" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-aero-navy">Alcance y Entregables</a>
+            <a href="#lineas" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-aero-navy">Líneas de Desarrollo</a>
+            <a href="#contenidos" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-aero-navy">Articulación con Contenidos</a>
+            <a href="#evaluacion" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-aero-navy">Evaluación y Seguimiento</a>
+            <a href="#tfc" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-aero-navy">Articulación con TFC</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 1. HERO / ENCABEZADO PRINCIPAL ==================== -->
+        <section id="inicio" class="relative bg-aero-navy text-white overflow-hidden">
+            <div class="absolute inset-0 bg-grid-pattern pointer-events-none"></div>
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+                <div class="max-w-3xl">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide uppercase bg-white/10 text-emerald-200 border border-white/15 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        Ciclo Lectivo 2027 · FI-UNLP
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white mb-4">
+                        Trabajo Práctico Integrador (TPI)
+                    </h1>
+                    <p class="text-lg sm:text-2xl font-medium text-emerald-200 mb-6">
+                        A1022 – Mediciones e Instrumentos de Aeronaves
+                    </p>
+                    <p class="text-base sm:text-lg text-emerald-50/90 leading-relaxed mb-8">
+                        Eje articulador de la asignatura que integra fundamentos metrológicos y aplicación aeronáutica bajo criterios transversales de <strong class="text-white font-semibold">confiabilidad</strong>, <strong class="text-white font-semibold">análisis de fallas</strong> y <strong class="text-white font-semibold">diseño a prueba de fallas (fail-safe)</strong>.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="#alcance" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-aero-sky hover:bg-emerald-600 text-white font-semibold text-sm shadow-md transition-all">
+                            Ver etapas obligatorias
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+                        <a href="#lineas" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition-all">
+                            Explorar líneas temáticas
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjetas de Datos Clave -->
+                <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5">
+                        <div class="flex items-center gap-3 text-emerald-300 mb-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span class="text-xs font-semibold uppercase tracking-wider">Lanzamiento</span>
+                        </div>
+                        <p class="text-xl font-bold text-white">Marzo</p>
+                        <p class="text-xs text-emerald-100/80 mt-1">Inicio del ciclo lectivo 2027</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5">
+                        <div class="flex items-center gap-3 text-emerald-300 mb-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span class="text-xs font-semibold uppercase tracking-wider">Duración</span>
+                        </div>
+                        <p class="text-xl font-bold text-white">16 semanas</p>
+                        <p class="text-xs text-emerald-100/80 mt-1">32 clases totales (2 por semana)</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5">
+                        <div class="flex items-center gap-3 text-emerald-300 mb-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            <span class="text-xs font-semibold uppercase tracking-wider">Carga Horaria</span>
+                        </div>
+                        <p class="text-xl font-bold text-white">96 hs</p>
+                        <p class="text-xs text-emerald-100/80 mt-1">Presenciales (3 hs por clase)</p>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5">
+                        <div class="flex items-center gap-3 text-emerald-300 mb-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                            <span class="text-xs font-semibold uppercase tracking-wider">Seguimiento</span>
+                        </div>
+                        <p class="text-xl font-bold text-white">Continuo</p>
+                        <p class="text-xs text-emerald-100/80 mt-1">Instancias parciales durante el cursado</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. ALCANCE Y ENTREGABLES (CHECKLIST INTERACTIVO) ==================== -->
+        <section id="alcance" class="py-16 sm:py-20 bg-white border-b border-aero-border">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-aero-sky font-semibold text-xs uppercase tracking-wider">Nivel Obligatorio</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-aero-navy mt-2">Alcance y Entregables</h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                        Utilizá esta lista interactiva para registrar y controlar el progreso de tu grupo a lo largo de las 9 etapas obligatorias del Trabajo Práctico Integrador.
+                    </p>
+                </div>
+
+                <!-- Panel de Progreso -->
+                <div class="bg-aero-bg border border-aero-border rounded-2xl p-5 sm:p-6 mb-8 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-semibold text-aero-navy">Progreso del grupo</span>
+                            <span id="progress-count" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-aero-sky-light text-aero-sky">0 / 9 completadas</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span id="progress-percent" class="text-sm font-bold text-aero-navy">0%</span>
+                            <button id="reset-checklist-btn" class="text-xs font-medium text-slate-500 hover:text-red-600 underline transition-colors">
+                                Reiniciar lista
+                            </button>
+                        </div>
+                    </div>
+                    <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-aero-sky rounded-full transition-all duration-300" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <!-- Lista Interactiva de 9 Etapas -->
+                <div id="checklist-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <!-- Generado dinámicamente por JS -->
+                </div>
+
+                <!-- Nota Destacada -->
+                <div class="mt-8 flex items-start gap-4 p-5 rounded-2xl bg-aero-amber-light/70 border border-amber-200 text-amber-950">
+                    <div class="flex-shrink-0 w-9 h-9 rounded-xl bg-aero-amber/15 text-aero-amber flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <p class="text-sm leading-relaxed">
+                        <strong class="font-semibold text-amber-900">Acreditación de la asignatura:</strong> La evaluación y acreditación de la materia surge necesariamente del cumplimiento de este nivel obligatorio.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. LÍNEAS DE DESARROLLO POSIBLES ==================== -->
+        <section id="lineas" class="py-16 sm:py-20 bg-aero-bg border-b border-aero-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-aero-sky font-semibold text-xs uppercase tracking-wider">Ejes Temáticos</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-aero-navy mt-2">Líneas de Desarrollo Posibles</h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                        El TPI podrá organizarse en una o varias líneas de desarrollo que permitan abordar los contenidos obligatorios de la asignatura.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Línea 1 -->
+                    <div class="bg-white rounded-2xl p-6 border border-aero-border shadow-sm hover:shadow-md hover:border-aero-sky/50 transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-aero-sky-light text-aero-sky flex items-center justify-center mb-4 group-hover:bg-aero-sky group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-400">Línea 01</span>
+                        <h3 class="text-base font-bold text-aero-navy mt-1">Sistemas de medición de parámetros de vuelo</h3>
+                    </div>
+
+                    <!-- Línea 2 -->
+                    <div class="bg-white rounded-2xl p-6 border border-aero-border shadow-sm hover:shadow-md hover:border-aero-sky/50 transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-aero-sky-light text-aero-sky flex items-center justify-center mb-4 group-hover:bg-aero-sky group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-400">Línea 02</span>
+                        <h3 class="text-base font-bold text-aero-navy mt-1">Sistemas de medición de parámetros de motor</h3>
+                    </div>
+
+                    <!-- Línea 3 -->
+                    <div class="bg-white rounded-2xl p-6 border border-aero-border shadow-sm hover:shadow-md hover:border-aero-sky/50 transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-aero-sky-light text-aero-sky flex items-center justify-center mb-4 group-hover:bg-aero-sky group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-400">Línea 03</span>
+                        <h3 class="text-base font-bold text-aero-navy mt-1">Sistemas de medición de combustible</h3>
+                    </div>
+
+                    <!-- Línea 4 -->
+                    <div class="bg-white rounded-2xl p-6 border border-aero-border shadow-sm hover:shadow-md hover:border-aero-sky/50 transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-aero-sky-light text-aero-sky flex items-center justify-center mb-4 group-hover:bg-aero-sky group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-400">Línea 04</span>
+                        <h3 class="text-base font-bold text-aero-navy mt-1">Instrumentación digital y tableros</h3>
+                    </div>
+
+                    <!-- Línea 5 -->
+                    <div class="bg-white rounded-2xl p-6 border border-aero-border shadow-sm hover:shadow-md hover:border-aero-sky/50 transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-aero-sky-light text-aero-sky flex items-center justify-center mb-4 group-hover:bg-aero-sky group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-400">Línea 05</span>
+                        <h3 class="text-base font-bold text-aero-navy mt-1">Sistemas de adquisición y procesamiento de datos</h3>
+                    </div>
+
+                    <!-- Línea 6 -->
+                    <div class="bg-white rounded-2xl p-6 border border-aero-border shadow-sm hover:shadow-md hover:border-aero-sky/50 transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-aero-sky-light text-aero-sky flex items-center justify-center mb-4 group-hover:bg-aero-sky group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 0v4m0 12v4m-8-10h4m12 0h-4m-2.93-2.93l-4.24 4.24 2.12 2.12 4.24-4.24-2.12-2.12z"/></svg>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-400">Línea 06</span>
+                        <h3 class="text-base font-bold text-aero-navy mt-1">Sistemas de referencia de actitud y rumbo (AHRS)</h3>
+                    </div>
+
+                    <!-- Línea 7 -->
+                    <div class="bg-white rounded-2xl p-6 border border-aero-border shadow-sm hover:shadow-md hover:border-aero-sky/50 transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-aero-sky-light text-aero-sky flex items-center justify-center mb-4 group-hover:bg-aero-sky group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-400">Línea 07</span>
+                        <h3 class="text-base font-bold text-aero-navy mt-1">Diseño de sistemas de instrumentación con tolerancia a fallas</h3>
+                    </div>
+
+                    <!-- Línea 8 -->
+                    <div class="bg-white rounded-2xl p-6 border border-aero-border shadow-sm hover:shadow-md hover:border-aero-sky/50 transition-all group">
+                        <div class="w-11 h-11 rounded-xl bg-aero-sky-light text-aero-sky flex items-center justify-center mb-4 group-hover:bg-aero-sky group-hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-400">Línea 08</span>
+                        <h3 class="text-base font-bold text-aero-navy mt-1">Problemas especiales de medición e instrumentación aeronáutica</h3>
+                    </div>
+                </div>
+
+                <p class="text-center text-sm text-slate-500 italic mt-8">
+                    La cátedra propondrá temas específicos dentro de estas líneas según recursos disponibles y matrícula.
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== 4. ARTICULACIÓN CON CONTENIDOS (TABS INTERACTIVOS) ==================== -->
+        <section id="contenidos" class="py-16 sm:py-20 bg-white border-b border-aero-border">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-aero-sky font-semibold text-xs uppercase tracking-wider">Estructura Curricular</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-aero-navy mt-2">Articulación con Contenidos de la Materia</h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                        El TPI integra progresivamente los fundamentos generales de la Parte I con las aplicaciones aeronáuticas de la Parte II.
+                    </p>
+                </div>
+
+                <!-- Botones de Tabs -->
+                <div class="flex justify-center mb-8">
+                    <div class="inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200">
+                        <button id="tab-btn-1" onclick="switchTab(1)" class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-aero-navy text-white shadow-sm">
+                            Parte I · Unidades 1 a 7
+                        </button>
+                        <button id="tab-btn-2" onclick="switchTab(2)" class="px-5 py-2.5 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-aero-navy">
+                            Parte II · Unidades 8 a 12
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel Parte I -->
+                <div id="tab-panel-1" class="tab-panel">
+                    <div class="bg-aero-bg border border-aero-border rounded-2xl p-6 sm:p-8">
+                        <h3 class="text-lg font-bold text-aero-navy mb-1">Parte I – Fundamentos generales de medición e instrumentación</h3>
+                        <p class="text-sm text-slate-500 mb-6">Bases físicas, metrológicas, de adquisición y confiabilidad aplicables a todo sistema de medición.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200/80">
+                                <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-aero-navy text-white text-xs font-bold flex items-center justify-center">U1</span>
+                                <span class="text-sm font-medium text-aero-slate leading-snug">Introducción a los sistemas de medición</span>
+                            </div>
+                            <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200/80">
+                                <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-aero-navy text-white text-xs font-bold flex items-center justify-center">U2</span>
+                                <span class="text-sm font-medium text-aero-slate leading-snug">Principios físicos y métodos</span>
+                            </div>
+                            <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200/80">
+                                <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-aero-navy text-white text-xs font-bold flex items-center justify-center">U3</span>
+                                <span class="text-sm font-medium text-aero-slate leading-snug">Sensores y transductores</span>
+                            </div>
+                            <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200/80">
+                                <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-aero-navy text-white text-xs font-bold flex items-center justify-center">U4</span>
+                                <span class="text-sm font-medium text-aero-slate leading-snug">Características metrológicas y dinámicas</span>
+                            </div>
+                            <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200/80">
+                                <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-aero-navy text-white text-xs font-bold flex items-center justify-center">U5</span>
+                                <span class="text-sm font-medium text-aero-slate leading-snug">Acondicionamiento y adquisición de señales</span>
+                            </div>
+                            <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200/80">
+                                <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-aero-navy text-white text-xs font-bold flex items-center justify-center">U6</span>
+                                <span class="text-sm font-medium text-aero-slate leading-snug">Calibración, verificación e incertidumbre (GUM)</span>
+                            </div>
+                            <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200/80 sm:col-span-2">
+                                <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-aero-sky text-white text-xs font-bold flex items-center justify-center">U7</span>
+                                <span class="text-sm font-medium text-aero-slate leading-snug">Confiabilidad y diseño a prueba de fallas</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel Parte II -->
+                <div id="tab-panel-2" class="tab-panel hidden">
+                    <div class="bg-aero-bg border border-aero-border rounded-2xl p-6 sm:p-8">
+                        <h3 class="text-lg font-bold text-aero-navy mb-1">Parte II – Aplicación a la instrumentación aeronáutica</h3>
+                        <p class="text-sm text-slate-500 mb-6">Implementación concreta sobre parámetros de vuelo, navegación, motor, combustible e integración.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200/80">
+                                <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-aero-navy text-white text-xs font-bold flex items-center justify-center">U8</span>
+                                <span class="text-sm font-medium text-aero-slate leading-snug">Medición de parámetros de vuelo (Pitot-estática, altitud, velocidad, temperatura exterior)</span>
+                            </div>
+                            <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200/80">
+                                <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-aero-navy text-white text-xs font-bold flex items-center justify-center">U9</span>
+                                <span class="text-sm font-medium text-aero-slate leading-snug">Instrumentos giroscópicos y sistemas de referencia (AHRS)</span>
+                            </div>
+                            <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200/80">
+                                <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-aero-navy text-white text-xs font-bold flex items-center justify-center">U10</span>
+                                <span class="text-sm font-medium text-aero-slate leading-snug">Medición de parámetros de motor</span>
+                            </div>
+                            <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200/80">
+                                <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-aero-navy text-white text-xs font-bold flex items-center justify-center">U11</span>
+                                <span class="text-sm font-medium text-aero-slate leading-snug">Medición en sistemas de combustible</span>
+                            </div>
+                            <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200/80 sm:col-span-2">
+                                <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-aero-sky text-white text-xs font-bold flex items-center justify-center">U12</span>
+                                <span class="text-sm font-medium text-aero-slate leading-snug">Integración de sistemas de instrumentación</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. CRITERIOS DE EVALUACIÓN Y SEGUIMIENTO ==================== -->
+        <section id="evaluacion" class="py-16 sm:py-20 bg-aero-bg border-b border-aero-border">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-aero-sky font-semibold text-xs uppercase tracking-wider">Seguimiento Continuo</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-aero-navy mt-2">Criterios de Evaluación y Seguimiento</h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                        Los entregables están diseñados para evaluar el <strong class="text-aero-navy">proceso de diseño</strong> y evolución técnica de cada grupo, y no solamente el resultado final.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 flex items-center gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-aero-sky-light text-aero-sky flex items-center justify-center flex-shrink-0 font-bold text-sm">1</span>
+                        <span class="text-sm font-semibold text-aero-navy">Comprensión de fundamentos</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 flex items-center gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-aero-sky-light text-aero-sky flex items-center justify-center flex-shrink-0 font-bold text-sm">2</span>
+                        <span class="text-sm font-semibold text-aero-navy">Análisis y resolución de problemas</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 flex items-center gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-aero-sky-light text-aero-sky flex items-center justify-center flex-shrink-0 font-bold text-sm">3</span>
+                        <span class="text-sm font-semibold text-aero-navy">Justificación de decisiones técnicas</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 flex items-center gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-aero-sky-light text-aero-sky flex items-center justify-center flex-shrink-0 font-bold text-sm">4</span>
+                        <span class="text-sm font-semibold text-aero-navy">Aplicación de conceptos metrológicos</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 flex items-center gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-aero-sky-light text-aero-sky flex items-center justify-center flex-shrink-0 font-bold text-sm">5</span>
+                        <span class="text-sm font-semibold text-aero-navy">Interpretación de requisitos normativos</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 flex items-center gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-aero-sky-light text-aero-sky flex items-center justify-center flex-shrink-0 font-bold text-sm">6</span>
+                        <span class="text-sm font-semibold text-aero-navy">Análisis de incertidumbre</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 flex items-center gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-aero-sky-light text-aero-sky flex items-center justify-center flex-shrink-0 font-bold text-sm">7</span>
+                        <span class="text-sm font-semibold text-aero-navy">Identificación y evaluación de fallas</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 flex items-center gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-aero-sky-light text-aero-sky flex items-center justify-center flex-shrink-0 font-bold text-sm">8</span>
+                        <span class="text-sm font-semibold text-aero-navy">Calidad de la documentación técnica</span>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 flex items-center gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-aero-sky-light text-aero-sky flex items-center justify-center flex-shrink-0 font-bold text-sm">9</span>
+                        <span class="text-sm font-semibold text-aero-navy">Integración de conocimientos en el TPI</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. ARTICULACIÓN CON TRABAJOS FINALES DE CARRERA (TFC) ==================== -->
+        <section id="tfc" class="py-16 sm:py-20 bg-white">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-3xl bg-aero-bg border border-aero-border p-8 sm:p-10">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-aero-navy/10 text-aero-navy mb-3">
+                                Proyección Optativa
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-aero-navy">Articulación con Trabajos Finales de Carrera (TFC)</h2>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                        Los equipos que manifiesten interés en profundizar su línea de trabajo podrán proyectar optativamente la continuidad del TPI hacia un <strong class="text-aero-navy">Trabajo Final de Carrera (TFC)</strong>, incorporando elementos de mayor complejidad técnica y experimental:
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
+                        <div class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-xl border border-slate-200/80 text-sm text-aero-slate">
+                            <span class="w-2 h-2 rounded-full bg-aero-sky flex-shrink-0"></span>
+                            Implementación experimental de sensores
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-xl border border-slate-200/80 text-sm text-aero-slate">
+                            <span class="w-2 h-2 rounded-full bg-aero-sky flex-shrink-0"></span>
+                            Desarrollo de circuitos electrónicos
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-xl border border-slate-200/80 text-sm text-aero-slate">
+                            <span class="w-2 h-2 rounded-full bg-aero-sky flex-shrink-0"></span>
+                            Diseño de sistemas de adquisición
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-xl border border-slate-200/80 text-sm text-aero-slate">
+                            <span class="w-2 h-2 rounded-full bg-aero-sky flex-shrink-0"></span>
+                            Algoritmos de procesamiento
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-xl border border-slate-200/80 text-sm text-aero-slate">
+                            <span class="w-2 h-2 rounded-full bg-aero-sky flex-shrink-0"></span>
+                            Integración de sistemas de referencia
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-xl border border-slate-200/80 text-sm text-aero-slate">
+                            <span class="w-2 h-2 rounded-full bg-aero-sky flex-shrink-0"></span>
+                            Ensayos y validaciones experimentales
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-xl border border-slate-200/80 text-sm text-aero-slate sm:col-span-2 lg:col-span-3">
+                            <span class="w-2 h-2 rounded-full bg-aero-sky flex-shrink-0"></span>
+                            Prototipos funcionales
+                        </div>
+                    </div>
+
+                    <!-- Aclaración Explícita -->
+                    <div class="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-white border-l-4 border-aero-amber shadow-sm">
+                        <svg class="w-5 h-5 text-aero-amber flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            <strong class="text-aero-navy">Aclaración importante:</strong> El desarrollo optativo recibe reconocimiento académico diferenciado, pero <strong class="text-aero-navy">NO constituye una exigencia implícita para aprobar la asignatura</strong>. Los requisitos mínimos de acreditación se corresponden estrictamente con el nivel obligatorio del TPI.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 7. PIE DE PÁGINA (FOOTER) ==================== -->
+    <footer class="bg-aero-navy-dark text-emerald-100/80 py-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm font-medium text-white leading-relaxed">
+                A1022 – Mediciones e Instrumentos de Aeronaves · Departamento de Aeronáutica · Facultad de Ingeniería – Universidad Nacional de La Plata (UNLP) · Ciclo Lectivo 2027
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== LÓGICA INTERACTIVA (JS) ==================== -->
+    <script>
+        // --- 1. Menú Móvil ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // --- 2. Checklist Interactivo de las 9 Etapas Obligatorias ---
+        const steps = [
+            "Definición del problema y requerimientos.",
+            "Identificación de magnitudes a medir.",
+            "Selección de métodos y sensores.",
+            "Análisis de características metrológicas.",
+            "Acondicionamiento y adquisición de señales.",
+            "Evaluación de errores e incertidumbre (criterios GUM).",
+            "Análisis de fallas.",
+            "Propuesta de criterios de diseño seguro (fail-safe / redundancia).",
+            "Verificación y validación de la solución."
+        ];
+
+        const STORAGE_KEY = 'a1022_tpi_2027_checklist';
+        let checkedState = [];
+
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            checkedState = saved ? JSON.parse(saved) : Array(steps.length).fill(false);
+            if (!Array.isArray(checkedState) || checkedState.length !== steps.length) {
+                checkedState = Array(steps.length).fill(false);
+            }
+        } catch (e) {
+            checkedState = Array(steps.length).fill(false);
+        }
+
+        const checklistContainer = document.getElementById('checklist-container');
+        const progressBar = document.getElementById('progress-bar');
+        const progressCount = document.getElementById('progress-count');
+        const progressPercent = document.getElementById('progress-percent');
+        const resetBtn = document.getElementById('reset-checklist-btn');
+
+        function updateProgressUI() {
+            const completed = checkedState.filter(Boolean).length;
+            const total = steps.length;
+            const percent = Math.round((completed / total) * 100);
+
+            progressBar.style.width = `${percent}%`;
+            progressCount.textContent = `${completed} / ${total} completadas`;
+            progressPercent.textContent = `${percent}%`;
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedState));
+            } catch (e) {
+                // Si el almacenamiento está bloqueado, se mantiene en memoria
+            }
+        }
+
+        function renderChecklist() {
+            checklistContainer.innerHTML = '';
+            steps.forEach((text, index) => {
+                const label = document.createElement('label');
+                label.className = 'checklist-item flex items-start gap-3.5 p-4 rounded-xl bg-white border border-slate-200 hover:border-aero-sky/60 cursor-pointer transition-all shadow-sm select-none';
+                
+                label.innerHTML = `
+                    <input type="checkbox" data-index="${index}" ${checkedState[index] ? 'checked' : ''} class="mt-1 w-4 h-4 rounded border-slate-300 text-aero-sky focus:ring-aero-sky cursor-pointer">
+                    <div class="flex items-start gap-3 flex-1">
+                        <span class="step-badge flex-shrink-0 w-6 h-6 rounded-md border border-slate-300 text-slate-600 text-xs font-bold flex items-center justify-center transition-colors">${index + 1}</span>
+                        <span class="step-title text-sm font-medium text-aero-navy leading-snug transition-colors">${text}</span>
+                    </div>
+                `;
+
+                const checkbox = label.querySelector('input');
+                checkbox.addEventListener('change', (e) => {
+                    const idx = parseInt(e.target.getAttribute('data-index'), 10);
+                    checkedState[idx] = e.target.checked;
+                    saveState();
+                    updateProgressUI();
+                });
+
+                checklistContainer.appendChild(label);
+            });
+            updateProgressUI();
+        }
+
+        resetBtn.addEventListener('click', () => {
+            checkedState = Array(steps.length).fill(false);
+            saveState();
+            renderChecklist();
+        });
+
+        // --- 3. Tabs Interactivos (Parte I y Parte II) ---
+        function switchTab(tabNumber) {
+            const btn1 = document.getElementById('tab-btn-1');
+            const btn2 = document.getElementById('tab-btn-2');
+            const panel1 = document.getElementById('tab-panel-1');
+            const panel2 = document.getElementById('tab-panel-2');
+
+            const activeBtnClasses = ['bg-aero-navy', 'text-white', 'shadow-sm'];
+            const inactiveBtnClasses = ['text-slate-600', 'hover:text-aero-navy'];
+
+            if (tabNumber === 1) {
+                panel1.classList.remove('hidden');
+                panel2.classList.add('hidden');
+                btn1.classList.add(...activeBtnClasses);
+                btn1.classList.remove(...inactiveBtnClasses);
+                btn2.classList.remove(...activeBtnClasses);
+                btn2.classList.add(...inactiveBtnClasses);
+            } else {
+                panel2.classList.remove('hidden');
+                panel1.classList.add('hidden');
+                btn2.classList.add(...activeBtnClasses);
+                btn2.classList.remove(...inactiveBtnClasses);
+                btn1.classList.remove(...activeBtnClasses);
+                btn1.classList.add(...inactiveBtnClasses);
+            }
+        }
+
+        // Inicialización
+        renderChecklist();
+    </script>
+</body>
+</html>
